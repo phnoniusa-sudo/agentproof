@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:agentproof:schema:policy_decision.v1.json",
+  "title": "Gateway policy decision",
+  "description": "Outcome of zero-trust evaluation of one tool call. Default is deny.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "call_id",
+    "decision",
+    "reasons",
+    "policy_version",
+    "call_hash"
+  ],
+  "properties": {
+    "call_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    },
+    "decision": {
+      "enum": [
+        "allow",
+        "deny",
+        "require_approval"
+      ]
+    },
+    "reasons": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "gate": {
+      "type": "string",
+      "pattern": "^G[1-7]$"
+    },
+    "obligations": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "redact_output",
+          "log_full_args",
+          "human_review"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "policy_version": {
+      "type": "string"
+    },
+    "call_hash": {
+      "type": "string",
+      "format": "sha256"
+    }
+  }
+}

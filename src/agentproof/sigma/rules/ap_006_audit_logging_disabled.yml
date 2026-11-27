@@ -1,0 +1,15 @@
+title: Cloud audit logging disabled
+id: ap-006
+status: stable
+description: Audit logging was switched off for a trail.
+author: SigmaWriter
+tags:
+  - attack.t1562.008
+logsource:
+  product: cloud
+  service: audit
+detection:
+  selection:
+    event_type: audit_logging_disabled
+  condition: selection
+level: critical

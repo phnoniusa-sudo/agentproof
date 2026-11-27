@@ -1,0 +1,23 @@
+title: Download written to a temporary directory
+id: ap-lnx-017
+status: experimental
+description: 'curl or wget saving output under /tmp, /var/tmp or /dev/shm. Mapping is indicative and has not been verified against an authoritative source.'
+author: SigmaWriter (agentproof)
+date: '2026-11-27'
+mapping: indicative
+tags:
+  - attack.command-and-control
+  - attack.t1105
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+      - '/curl'
+      - '/wget'
+    CommandLine|re: '\s(-o|-O|--output|--output-document)(\s+|=)/(tmp|var/tmp|dev/shm)/'
+  condition: selection
+falsepositives:
+  - 'Build systems caching artefacts in /tmp'
+level: medium

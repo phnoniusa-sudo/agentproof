@@ -1,0 +1,16 @@
+title: Sign-in failure (building block)
+id: ap-001
+name: auth_failure_bb
+status: stable
+description: Single failed sign-in. Used only by the brute-force correlation.
+author: SigmaWriter
+tags:
+  - attack.t1110
+logsource:
+  product: idp
+  service: signin
+detection:
+  selection:
+    event_type: auth_failure
+  condition: selection
+level: informational

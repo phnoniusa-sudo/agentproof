@@ -1,0 +1,29 @@
+title: Systemd unit enabled immediately or written to system path
+id: ap-lnx-008
+status: experimental
+description: 'systemctl enable --now, or a unit file copied into /etc/systemd/system. Mapping is indicative and has not been verified against an authoritative source.'
+author: SigmaWriter (agentproof)
+date: '2026-11-27'
+mapping: indicative
+tags:
+  - attack.persistence
+  - attack.t1543.002
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  sel_enable:
+    Image|endswith: '/systemctl'
+    CommandLine|contains|all:
+      - ' enable'
+      - ' --now'
+  sel_unit_write:
+    Image|endswith:
+      - '/cp'
+      - '/mv'
+      - '/tee'
+    CommandLine|contains: '/etc/systemd/system/'
+  condition: 1 of sel_*
+falsepositives:
+  - 'Package installation and configuration management'
+level: medium

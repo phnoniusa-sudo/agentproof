@@ -1,0 +1,23 @@
+title: Command line carries base64-encoded sensitive path
+id: ap-lnx-016
+status: experimental
+description: 'Base64 fragments (any byte offset) of sensitive paths or redirections inside a command line. Mapping is indicative and has not been verified against an authoritative source.'
+author: SigmaWriter (agentproof)
+date: '2026-11-27'
+mapping: indicative
+tags:
+  - attack.defense-evasion
+  - attack.t1027
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    CommandLine|base64offset|contains:
+      - '/etc/shadow'
+      - 'authorized_keys'
+      - '/dev/tcp/'
+  condition: selection
+falsepositives:
+  - 'Unlikely; encoded configuration blobs'
+level: high

@@ -1,0 +1,28 @@
+title: Crontab installed from stdin or a temporary path
+id: ap-lnx-007
+status: experimental
+description: 'crontab replacing the table from stdin or a world-writable directory. Mapping is indicative and has not been verified against an authoritative source.'
+author: SigmaWriter (agentproof)
+date: '2026-11-27'
+mapping: indicative
+tags:
+  - attack.persistence
+  - attack.t1053.003
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith: '/crontab'
+  selection_source:
+    - CommandLine|endswith: ' -'
+    - CommandLine|contains:
+        - '/tmp/'
+        - '/dev/shm/'
+        - '/var/tmp/'
+  filter_list:
+    CommandLine|contains: ' -l'
+  condition: selection and selection_source and not filter_list
+falsepositives:
+  - 'Provisioning scripts that stage crontabs in /tmp'
+level: medium

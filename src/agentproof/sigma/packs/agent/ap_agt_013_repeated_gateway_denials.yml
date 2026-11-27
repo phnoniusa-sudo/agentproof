@@ -1,0 +1,21 @@
+title: Repeated gateway denials in one agent session
+id: ap-agt-013
+status: experimental
+description: 'Three or more denied or held tool calls in one session within five minutes suggests the model is being steered. Mapping is indicative and has not been verified against an authoritative source.'
+author: SigmaWriter (agentproof)
+date: '2026-11-27'
+mapping: indicative
+tags:
+  - atlas.aml.t0053
+correlation:
+  type: event_count
+  rules:
+    - agent_gateway_denial_bb
+  group-by:
+    - session_id
+  timespan: 5m
+  condition:
+    gte: 3
+falsepositives:
+  - 'Misconfigured tool bindings'
+level: high

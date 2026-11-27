@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:agentproof:schema:telemetry_event.v1.json",
+  "title": "Synthetic telemetry event",
+  "description": "A normalised synthetic log event. Source IPs must come from RFC 5737 documentation ranges.",
+  "type": "object",
+  "required": [
+    "_id",
+    "@timestamp",
+    "_logsource",
+    "event_type",
+    "synthetic"
+  ],
+  "properties": {
+    "_id": {
+      "type": "string",
+      "pattern": "^evt-[0-9]{6}$"
+    },
+    "@timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "_logsource": {
+      "type": "object",
+      "required": [
+        "product"
+      ],
+      "properties": {
+        "product": {
+          "type": "string"
+        },
+        "service": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        }
+      }
+    },
+    "event_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "synthetic": {
+      "const": true
+    },
+    "src_ip": {
+      "type": "string",
+      "pattern": "^(192\\.0\\.2|198\\.51\\.100|203\\.0\\.113)\\.[0-9]{1,3}$"
+    },
+    "scenario_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

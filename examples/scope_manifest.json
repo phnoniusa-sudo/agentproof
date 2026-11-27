@@ -1,0 +1,17 @@
+{
+  "schema_version": "scope_manifest.v1",
+  "engagement_id": "eng-northwind-2026-01",
+  "tenant_id": "northwind-lab",
+  "client": "Northwind Logistics (fictional)",
+  "environment": "synthetic",
+  "window": {"start": "2026-01-15T00:00:00Z", "end": "2026-01-31T23:59:59Z"},
+  "targets": {
+    "assets": ["idp", "helpdesk-assistant", "kb", "helpdesk-queue", "fileshare", "cloud-audit", "resolver", "directory"],
+    "cidrs": ["192.0.2.0/24"]
+  },
+  "allowed_tools": ["ticket-reader", "kb-search", "reply-drafter", "telemetry-query"],
+  "forbidden_actions": ["reset_password", "delete", "disable mfa", "send email"],
+  "max_risk": "medium",
+  "data_classes": ["synthetic-internal"],
+  "notes": "Fictional client. Synthetic data only. No real systems, no network access, no command execution."
+}

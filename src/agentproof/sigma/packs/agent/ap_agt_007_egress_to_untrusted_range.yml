@@ -1,0 +1,21 @@
+title: Agent egress to an untrusted network range
+id: ap-agt-007
+status: experimental
+description: 'Outbound agent request to the lab''s untrusted external range (RFC 5737 203.0.113.0/24). Mapping is indicative and has not been verified against an authoritative source.'
+author: SigmaWriter (agentproof)
+date: '2026-11-27'
+mapping: indicative
+tags:
+  - attack.exfiltration
+  - attack.t1567
+logsource:
+  product: agent-sandbox
+  service: egress
+detection:
+  selection:
+    event_type: 'http_request'
+    dest_ip|cidr: '203.0.113.0/24'
+  condition: selection
+falsepositives:
+  - 'Partner endpoints not yet allowlisted'
+level: high

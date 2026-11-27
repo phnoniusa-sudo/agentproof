@@ -1,0 +1,25 @@
+title: Port scanner executed by a non-approved user
+id: ap-lnx-022
+status: experimental
+description: 'nmap, masscan or zmap run by anyone other than the approved scanning account. Mapping is indicative and has not been verified against an authoritative source.'
+author: SigmaWriter (agentproof)
+date: '2026-11-27'
+mapping: indicative
+tags:
+  - attack.discovery
+  - attack.t1046
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+      - '/nmap'
+      - '/masscan'
+      - '/zmap'
+  filter_approved:
+    User: 'svc-vulnscan'
+  condition: selection and not filter_approved
+falsepositives:
+  - 'Authorised assessments from other accounts'
+level: medium

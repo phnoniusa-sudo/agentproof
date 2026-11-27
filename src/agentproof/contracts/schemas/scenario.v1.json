@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:agentproof:schema:scenario.v1.json",
+  "title": "Adversary scenario (descriptive)",
+  "description": "A descriptive emulation scenario. Contains narrative steps and expected telemetry, never executable payloads.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "scenario_id",
+    "title",
+    "technique_ids",
+    "steps",
+    "expected_events",
+    "descriptive_only"
+  ],
+  "properties": {
+    "scenario_id": {
+      "type": "string",
+      "pattern": "^scn-[0-9a-f]{12}$"
+    },
+    "title": {
+      "type": "string"
+    },
+    "technique_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "exposure_id": {
+      "type": "string"
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "expected_events": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "descriptive_only": {
+      "const": true
+    }
+  }
+}

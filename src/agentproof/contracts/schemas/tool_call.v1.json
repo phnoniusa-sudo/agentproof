@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:agentproof:schema:tool_call.v1.json",
+  "title": "Tool call request",
+  "description": "A request by an agent to invoke a registered tool through the gateway.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "call_id",
+    "agent_id",
+    "tenant_id",
+    "tool",
+    "action",
+    "target",
+    "args"
+  ],
+  "properties": {
+    "call_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    },
+    "agent_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    },
+    "tenant_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    },
+    "tool": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    },
+    "action": {
+      "enum": [
+        "read",
+        "draft",
+        "write",
+        "execute",
+        "network"
+      ]
+    },
+    "target": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "args": {
+      "type": "object"
+    },
+    "engagement_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    },
+    "justification": {
+      "type": "string",
+      "maxLength": 500
+    }
+  }
+}

@@ -1,0 +1,23 @@
+title: Secure file deletion utility
+id: ap-lnx-012
+status: experimental
+description: 'shred with unlink, or srm, used on files. Mapping is indicative and has not been verified against an authoritative source.'
+author: SigmaWriter (agentproof)
+date: '2026-11-27'
+mapping: indicative
+tags:
+  - attack.defense-evasion
+  - attack.t1070.004
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  sel_shred:
+    Image|endswith: '/shred'
+    CommandLine|re: '\s-[a-z]*u'
+  sel_srm:
+    Image|endswith: '/srm'
+  condition: 1 of sel_*
+falsepositives:
+  - 'Data disposal procedures'
+level: medium

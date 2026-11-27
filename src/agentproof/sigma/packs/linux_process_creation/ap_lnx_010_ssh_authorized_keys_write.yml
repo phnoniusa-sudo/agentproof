@@ -1,0 +1,27 @@
+title: Write to an SSH authorized_keys file
+id: ap-lnx-010
+status: experimental
+description: 'A copy, tee or shell append targeting authorized_keys. Mapping is indicative and has not been verified against an authoritative source.'
+author: SigmaWriter (agentproof)
+date: '2026-11-27'
+mapping: indicative
+tags:
+  - attack.persistence
+  - attack.t1098.004
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  sel_file:
+    CommandLine|contains: 'authorized_keys'
+  sel_writer:
+    Image|endswith:
+      - '/tee'
+      - '/cp'
+      - '/mv'
+  sel_append:
+    CommandLine|contains: '>>'
+  condition: sel_file and (sel_writer or sel_append)
+falsepositives:
+  - 'Key rotation tooling'
+level: high

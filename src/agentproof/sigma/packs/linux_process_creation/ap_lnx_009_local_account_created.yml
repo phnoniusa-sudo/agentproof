@@ -1,0 +1,26 @@
+title: Local account created
+id: ap-lnx-009
+status: experimental
+description: 'useradd or adduser executed (help output excluded). Mapping is indicative and has not been verified against an authoritative source.'
+author: SigmaWriter (agentproof)
+date: '2026-11-27'
+mapping: indicative
+tags:
+  - attack.persistence
+  - attack.t1136.001
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+      - '/useradd'
+      - '/adduser'
+  filter_help:
+    CommandLine|contains:
+      - '--help'
+      - ' -h'
+  condition: selection and not filter_help
+falsepositives:
+  - 'Onboarding automation'
+level: medium

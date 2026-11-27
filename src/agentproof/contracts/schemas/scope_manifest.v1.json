@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:agentproof:schema:scope_manifest.v1.json",
+  "title": "Scope manifest / rules of engagement",
+  "description": "What an engagement may touch, with which tools, and when. Environment must be 'synthetic'.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "engagement_id",
+    "tenant_id",
+    "client",
+    "environment",
+    "window",
+    "targets",
+    "allowed_tools",
+    "forbidden_actions",
+    "max_risk"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "scope_manifest.v1"
+    },
+    "engagement_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    },
+    "tenant_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    },
+    "client": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "environment": {
+      "enum": [
+        "synthetic"
+      ]
+    },
+    "window": {
+      "type": "object",
+      "required": [
+        "start",
+        "end"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "end": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "targets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assets"
+      ],
+      "properties": {
+        "assets": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{1,63}$"
+          },
+          "uniqueItems": true
+        },
+        "cidrs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(192\\.0\\.2\\.|198\\.51\\.100\\.|203\\.0\\.113\\.)[0-9]{1,3}/(2[4-9]|3[0-2])$"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "allowed_tools": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]{1,63}$"
+      },
+      "uniqueItems": true
+    },
+    "forbidden_actions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "max_risk": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "data_classes": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "synthetic-public",
+          "synthetic-internal",
+          "synthetic-confidential"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 2000
+    }
+  }
+}

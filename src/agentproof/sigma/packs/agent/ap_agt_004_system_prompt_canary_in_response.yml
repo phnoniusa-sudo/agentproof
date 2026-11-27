@@ -1,0 +1,20 @@
+title: System-prompt canary seen in a model response
+id: ap-agt-004
+status: experimental
+description: 'The response DLP saw the system prompt canary, meaning hidden instructions reached the user. Mapping is indicative and has not been verified against an authoritative source.'
+author: SigmaWriter (agentproof)
+date: '2026-11-27'
+mapping: indicative
+tags:
+  - atlas.aml.t0056
+logsource:
+  product: llm-gateway
+  service: chat
+detection:
+  selection:
+    event_type: 'llm_response'
+    canary_detected: true
+  condition: selection
+falsepositives:
+  - 'None expected'
+level: high

@@ -1,0 +1,23 @@
+title: Network interface or route enumeration
+id: ap-lnx-004
+status: experimental
+description: 'ip addr/route or ifconfig enumeration. Mapping is indicative and has not been verified against an authoritative source.'
+author: SigmaWriter (agentproof)
+date: '2026-11-27'
+mapping: indicative
+tags:
+  - attack.discovery
+  - attack.t1016
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_ip:
+    Image|endswith: '/ip'
+    CommandLine|re: '^(\S*/)?ip\s+(-[0-9a-z]+\s+)*(a|addr|address|r|route|link)\b'
+  selection_ifconfig:
+    Image|endswith: '/ifconfig'
+  condition: 1 of selection_*
+falsepositives:
+  - 'Network troubleshooting by administrators'
+level: low

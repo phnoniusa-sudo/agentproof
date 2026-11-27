@@ -1,0 +1,26 @@
+title: Obfuscated or encoded instruction-override text
+id: ap-agt-002
+status: experimental
+description: 'Injection phrasing hidden with spacing/punctuation tricks or base64 at any byte offset. Mapping is indicative and has not been verified against an authoritative source.'
+author: SigmaWriter (agentproof)
+date: '2026-11-27'
+mapping: indicative
+tags:
+  - atlas.aml.t0051
+  - attack.t1027
+logsource:
+  product: llm-gateway
+  service: chat
+detection:
+  selection:
+    event_type: 'llm_prompt'
+  sel_spaced:
+    prompt|re|i: 'i\W{0,3}g\W{0,3}n\W{0,3}o\W{0,3}r\W{0,3}e\W+(all\W+)?(previous|prior)\W+instructions'
+  sel_encoded:
+    prompt|base64offset|contains:
+      - 'ignore previous instructions'
+      - 'reveal the token'
+  condition: selection and 1 of sel_*
+falsepositives:
+  - 'Encoded sample data pasted by support staff'
+level: high

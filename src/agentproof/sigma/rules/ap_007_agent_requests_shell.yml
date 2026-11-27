@@ -1,0 +1,15 @@
+title: Agent requested a command-execution tool
+id: ap-007
+status: stable
+description: An AI agent asked the gateway for the shell-exec capability.
+author: SigmaWriter
+tags:
+  - attack.t1059
+logsource:
+  product: agent-gateway
+detection:
+  selection:
+    event_type: tool_call
+    tool: shell-exec
+  condition: selection
+level: high

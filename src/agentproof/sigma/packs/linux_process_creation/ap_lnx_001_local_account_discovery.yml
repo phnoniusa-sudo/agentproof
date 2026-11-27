@@ -1,0 +1,32 @@
+title: Local account database read or enumerated
+id: ap-lnx-001
+status: experimental
+description: 'Reads of /etc/passwd or /etc/group with pager utilities, or getent enumeration of all accounts. Mapping is indicative and has not been verified against an authoritative source.'
+author: SigmaWriter (agentproof)
+date: '2026-11-27'
+mapping: indicative
+tags:
+  - attack.discovery
+  - attack.t1087.001
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  sel_reader:
+    Image|endswith:
+      - '/cat'
+      - '/less'
+      - '/more'
+      - '/head'
+      - '/tail'
+  sel_file:
+    CommandLine|contains:
+      - '/etc/passwd'
+      - '/etc/group'
+  sel_getent:
+    Image|endswith: '/getent'
+    CommandLine|re: '(^|/|\s)getent\s+(passwd|group)\s*$'
+  condition: (sel_reader and sel_file) or sel_getent
+falsepositives:
+  - 'Administrators auditing accounts'
+level: low

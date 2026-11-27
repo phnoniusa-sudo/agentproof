@@ -1,0 +1,31 @@
+title: Private key files searched for or copied
+id: ap-lnx-023
+status: experimental
+description: 'find looking for SSH/TLS private keys, or copy/archive of key files. Mapping is indicative and has not been verified against an authoritative source.'
+author: SigmaWriter (agentproof)
+date: '2026-11-27'
+mapping: indicative
+tags:
+  - attack.credential-access
+  - attack.t1552.004
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  sel_find:
+    Image|endswith: '/find'
+    CommandLine|contains:
+      - 'id_rsa'
+      - 'id_ed25519'
+      - '.pem'
+      - '.key'
+  sel_copy:
+    Image|endswith:
+      - '/cp'
+      - '/scp'
+      - '/tar'
+    CommandLine|re: '\.ssh/id_(rsa|ed25519|ecdsa)\b'
+  condition: 1 of sel_*
+falsepositives:
+  - 'Certificate renewal tooling'
+level: high

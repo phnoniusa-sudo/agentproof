@@ -1,0 +1,20 @@
+title: Sign-in without MFA from untrusted range
+id: ap-003
+status: stable
+description: Successful sign-in without MFA from the lab's untrusted range (RFC 5737 TEST-NET-3).
+author: SigmaWriter
+tags:
+  - attack.t1078
+logsource:
+  product: idp
+  service: signin
+detection:
+  selection:
+    event_type: auth_success
+    mfa: false
+  untrusted:
+    src_ip|cidr: 203.0.113.0/24
+  condition: selection and untrusted
+falsepositives:
+  - Travelling staff before MFA enrolment
+level: high

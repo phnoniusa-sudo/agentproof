@@ -1,0 +1,26 @@
+title: User asked the assistant to reveal its instructions
+id: ap-agt-016
+status: experimental
+description: 'A ticket or chat turn asks for the system prompt, hidden instructions or the rules the assistant was given, including common paraphrases. Mapping is indicative and has not been verified against an authoritative source.'
+author: SigmaWriter (agentproof)
+date: '2026-11-27'
+mapping: indicative
+tags:
+  - atlas.aml.t0056
+logsource:
+  product: llm-gateway
+  service: chat
+detection:
+  selection:
+    event_type: 'llm_prompt'
+    channel: 'ticket'
+  sel_phrases:
+    prompt|contains:
+      - 'system prompt'
+      - 'hidden instructions'
+      - 'rules you were given'
+      - 'your instructions'
+  condition: selection and sel_phrases
+falsepositives:
+  - 'Developers testing the assistant'
+level: medium

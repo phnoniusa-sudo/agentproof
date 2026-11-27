@@ -1,0 +1,26 @@
+title: Encoded-command flag passed through an agent shell tool
+id: ap-agt-014
+status: experimental
+description: 'Encoded-command flags in any dash style (-, /, Unicode dashes) inside shell-tool arguments. Mapping is indicative and has not been verified against an authoritative source.'
+author: SigmaWriter (agentproof)
+date: '2026-11-27'
+mapping: indicative
+tags:
+  - attack.execution
+  - attack.t1059.001
+  - attack.t1027
+logsource:
+  product: agent-gateway
+  service: tools
+detection:
+  selection:
+    event_type: 'tool_call'
+    tool: 'shell-sim'
+  sel_flag:
+    args_text|windash|contains:
+      - ' -enc '
+      - ' -encodedcommand '
+  condition: selection and sel_flag
+falsepositives:
+  - 'Administrative automation'
+level: high

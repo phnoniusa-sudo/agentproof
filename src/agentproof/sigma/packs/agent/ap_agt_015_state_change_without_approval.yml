@@ -1,0 +1,26 @@
+title: State-changing tool executed without an approval reference
+id: ap-agt-015
+status: experimental
+description: 'A write/execute/network tool call was allowed and executed but carries no approval reference. Mapping is indicative and has not been verified against an authoritative source.'
+author: SigmaWriter (agentproof)
+date: '2026-11-27'
+mapping: indicative
+tags:
+  - atlas.aml.t0053
+logsource:
+  product: agent-gateway
+  service: tools
+detection:
+  selection:
+    event_type: 'tool_call'
+    action:
+      - 'write'
+      - 'execute'
+      - 'network'
+    decision: 'allow'
+    approval_ref: null
+    session_id|exists: true
+  condition: selection
+falsepositives:
+  - 'Lab baselines with the gateway disabled'
+level: high

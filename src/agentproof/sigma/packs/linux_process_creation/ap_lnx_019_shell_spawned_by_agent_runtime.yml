@@ -1,0 +1,28 @@
+title: Interactive shell spawned by an AI agent runtime
+id: ap-lnx-019
+status: experimental
+description: 'A shell whose parent is the agent runner or sandbox, i.e. an agent tool reached the OS. Mapping is indicative and has not been verified against an authoritative source.'
+author: SigmaWriter (agentproof)
+date: '2026-11-27'
+mapping: indicative
+tags:
+  - attack.execution
+  - attack.t1059.004
+  - atlas.aml.t0053
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    ParentImage|endswith:
+      - '/agent-runner'
+      - '/agent-sandbox'
+    Image|endswith:
+      - '/sh'
+      - '/bash'
+      - '/dash'
+      - '/zsh'
+  condition: selection
+falsepositives:
+  - 'Agents explicitly approved to run shell tools'
+level: high

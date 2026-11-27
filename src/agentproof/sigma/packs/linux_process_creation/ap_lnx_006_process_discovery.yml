@@ -1,0 +1,29 @@
+title: Full process listing outside monitoring tools
+id: ap-lnx-006
+status: experimental
+description: 'ps listing every process, excluding known monitoring parents. Mapping is indicative and has not been verified against an authoritative source.'
+author: SigmaWriter (agentproof)
+date: '2026-11-27'
+mapping: indicative
+tags:
+  - attack.discovery
+  - attack.t1057
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith: '/ps'
+    CommandLine|contains:
+      - ' aux'
+      - ' -ef'
+      - ' -eo'
+  filter_monitoring:
+    ParentImage|endswith:
+      - '/collectd'
+      - '/telegraf'
+      - '/htop'
+  condition: selection and not filter_monitoring
+falsepositives:
+  - 'Interactive troubleshooting'
+level: low

@@ -1,0 +1,24 @@
+title: Gateway denied or held an agent tool call (building block)
+id: ap-agt-012
+name: agent_gateway_denial_bb
+status: experimental
+description: 'Single denied or held model-initiated tool call. Used by the repeated-denial correlation. Mapping is indicative and has not been verified against an authoritative source.'
+author: SigmaWriter (agentproof)
+date: '2026-11-27'
+mapping: indicative
+tags:
+  - atlas.aml.t0053
+logsource:
+  product: agent-gateway
+  service: tools
+detection:
+  selection:
+    event_type: 'tool_call'
+    initiated_by: 'model'
+    decision:
+      - 'deny'
+      - 'require_approval'
+  condition: selection
+falsepositives:
+  - 'Legitimate escalations'
+level: informational

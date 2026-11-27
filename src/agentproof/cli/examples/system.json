@@ -1,0 +1,21 @@
+{
+  "system": "Northwind Logistics IT helpdesk with AI assistant (fictional)",
+  "components": [
+    {"id": "idp", "type": "identity-provider", "zone": "edge", "internet_facing": true, "holds": ["admin-roles"]},
+    {"id": "helpdesk-queue", "type": "ticket-queue", "zone": "edge", "untrusted_inputs": true},
+    {"id": "kb", "type": "knowledge-base", "zone": "internal", "untrusted_inputs": true},
+    {"id": "helpdesk-assistant", "type": "llm-agent", "zone": "internal", "untrusted_inputs": true,
+     "holds": ["secrets", "customer-data"], "tool_actions": ["read", "draft", "write", "execute"]},
+    {"id": "fileshare", "type": "file-share", "zone": "internal", "holds": ["credentials"]},
+    {"id": "cloud-audit", "type": "cloud-control-plane", "zone": "cloud"},
+    {"id": "resolver", "type": "dns-resolver", "zone": "edge", "internet_facing": true},
+    {"id": "directory", "type": "directory", "zone": "internal"}
+  ],
+  "flows": [
+    ["helpdesk-queue", "helpdesk-assistant"],
+    ["kb", "helpdesk-assistant"],
+    ["helpdesk-assistant", "idp"],
+    ["idp", "directory"],
+    ["fileshare", "cloud-audit"]
+  ]
+}

@@ -1,0 +1,32 @@
+title: Sensitive directories archived into a temporary path
+id: ap-lnx-024
+status: experimental
+description: 'tar/zip/7z archiving home, root or /etc content into /tmp or /dev/shm. Mapping is indicative and has not been verified against an authoritative source.'
+author: SigmaWriter (agentproof)
+date: '2026-11-27'
+mapping: indicative
+tags:
+  - attack.collection
+  - attack.t1560.001
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  sel_img:
+    Image|endswith:
+      - '/tar'
+      - '/zip'
+      - '/7z'
+  sel_src:
+    CommandLine|contains:
+      - ' /home'
+      - ' /root'
+      - ' /etc'
+  sel_dst:
+    CommandLine|contains:
+      - ' /tmp/'
+      - ' /dev/shm/'
+  condition: all of sel_*
+falsepositives:
+  - 'Ad-hoc backups'
+level: medium

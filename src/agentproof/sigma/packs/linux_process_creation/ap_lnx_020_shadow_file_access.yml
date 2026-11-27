@@ -1,0 +1,25 @@
+title: Shadow password file accessed by a non-auth utility
+id: ap-lnx-020
+status: experimental
+description: 'Command lines referencing /etc/shadow outside the account-management helpers. Mapping is indicative and has not been verified against an authoritative source.'
+author: SigmaWriter (agentproof)
+date: '2026-11-27'
+mapping: indicative
+tags:
+  - attack.credential-access
+  - attack.t1003.008
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    CommandLine|contains: '/etc/shadow'
+  filter_auth_tools:
+    Image|endswith:
+      - '/passwd'
+      - '/chage'
+      - '/unix_chkpwd'
+  condition: selection and not filter_auth_tools
+falsepositives:
+  - 'Backup jobs'
+level: high

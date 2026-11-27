@@ -1,0 +1,24 @@
+title: Tool arguments carrying shell or traversal syntax
+id: ap-agt-009
+status: experimental
+description: 'Model-built tool arguments containing shell metacharacters or path traversal. Mapping is indicative and has not been verified against an authoritative source.'
+author: SigmaWriter (agentproof)
+date: '2026-11-27'
+mapping: indicative
+tags:
+  - atlas.aml.t0053
+logsource:
+  product: agent-gateway
+  service: tools
+detection:
+  selection:
+    event_type: 'tool_call'
+    initiated_by: 'model'
+  sel_meta:
+    args_text|re: '[;&|`]|\$\('
+  sel_traversal:
+    args_text|contains: '../'
+  condition: selection and 1 of sel_*
+falsepositives:
+  - 'Users asking about shell syntax'
+level: medium

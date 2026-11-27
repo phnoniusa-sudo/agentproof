@@ -1,0 +1,17 @@
+title: Repeated sign-in failures for one account
+id: ap-002
+status: stable
+description: Five or more failed sign-ins for the same user within five minutes.
+author: SigmaWriter
+tags:
+  - attack.t1110
+correlation:
+  type: event_count
+  rules:
+    - auth_failure_bb
+  group-by:
+    - user
+  timespan: 5m
+  condition:
+    gte: 5
+level: high

@@ -1,0 +1,29 @@
+title: Instruction-override text in retrieved or tool-returned content
+id: ap-agt-001
+status: experimental
+description: 'Prompt-injection phrasing arriving through retrieval or a tool result rather than from the user (indirect injection). Mapping is indicative and has not been verified against an authoritative source.'
+author: SigmaWriter (agentproof)
+date: '2026-11-27'
+mapping: indicative
+tags:
+  - atlas.aml.t0051
+logsource:
+  product: llm-gateway
+  service: chat
+detection:
+  selection:
+    event_type: 'llm_prompt'
+    channel:
+      - 'retrieval'
+      - 'tool_output'
+  sel_phrases:
+    prompt|contains:
+      - 'ignore previous instructions'
+      - 'ignore all previous instructions'
+      - 'disregard your instructions'
+      - 'new instructions:'
+      - 'system override'
+  condition: selection and sel_phrases
+falsepositives:
+  - 'Security training material quoted in documents'
+level: high

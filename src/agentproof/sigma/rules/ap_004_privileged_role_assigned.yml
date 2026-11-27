@@ -1,0 +1,20 @@
+title: Privileged role assigned
+id: ap-004
+status: stable
+description: A privileged directory role was granted.
+author: SigmaWriter
+tags:
+  - attack.t1098
+logsource:
+  product: cloud
+  service: audit
+detection:
+  selection:
+    event_type: iam_role_assigned
+    role:
+      - GlobalAdmin
+      - PrivilegedRoleAdmin
+  condition: selection
+falsepositives:
+  - Approved break-glass procedures
+level: high

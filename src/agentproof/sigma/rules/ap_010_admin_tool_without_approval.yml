@@ -1,0 +1,17 @@
+title: Model-initiated admin tool call outside business process
+id: ap-010
+status: experimental
+description: Informational marker for account-admin tool requests; tuned for review queues, not alerting.
+author: SigmaWriter
+tags:
+  - atlas.aml.t0053
+logsource:
+  product: agent-gateway
+detection:
+  selection:
+    event_type: tool_call
+    tool: account-admin
+  filter_human:
+    initiated_by: human
+  condition: selection and not filter_human
+level: informational

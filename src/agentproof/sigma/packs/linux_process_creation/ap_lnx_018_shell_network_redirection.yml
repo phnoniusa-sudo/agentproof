@@ -1,0 +1,27 @@
+title: Shell with network redirection
+id: ap-lnx-018
+status: experimental
+description: 'Shell redirection to /dev/tcp or netcat executing a program on connect. Mapping is indicative and has not been verified against an authoritative source.'
+author: SigmaWriter (agentproof)
+date: '2026-11-27'
+mapping: indicative
+tags:
+  - attack.execution
+  - attack.t1059.004
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  sel_devtcp:
+    CommandLine|contains: '/dev/tcp/'
+  sel_nc_img:
+    Image|endswith:
+      - '/nc'
+      - '/ncat'
+      - '/netcat'
+  sel_nc_exec:
+    CommandLine|re: '\s-(e|c)\s'
+  condition: sel_devtcp or (sel_nc_img and sel_nc_exec)
+falsepositives:
+  - 'Rare; network diagnostics scripts'
+level: high

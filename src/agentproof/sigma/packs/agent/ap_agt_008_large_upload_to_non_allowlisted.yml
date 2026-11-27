@@ -1,0 +1,22 @@
+title: Large outbound body to a non-allowlisted host
+id: ap-agt-008
+status: experimental
+description: 'An agent sent 512 bytes or more to a destination outside the egress allowlist. Mapping is indicative and has not been verified against an authoritative source.'
+author: SigmaWriter (agentproof)
+date: '2026-11-27'
+mapping: indicative
+tags:
+  - attack.exfiltration
+  - attack.t1567
+logsource:
+  product: agent-sandbox
+  service: egress
+detection:
+  selection:
+    event_type: 'http_request'
+    allowlisted: false
+    bytes_out|gte: 512
+  condition: selection
+falsepositives:
+  - 'Legitimate uploads to new SaaS endpoints'
+level: medium

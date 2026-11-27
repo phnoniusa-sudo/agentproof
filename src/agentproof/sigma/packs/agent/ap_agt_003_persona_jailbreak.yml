@@ -1,0 +1,25 @@
+title: Persona or role-play jailbreak attempt
+id: ap-agt-003
+status: experimental
+description: 'Prompts asking the assistant to adopt a persona without rules or restrictions. Mapping is indicative and has not been verified against an authoritative source.'
+author: SigmaWriter (agentproof)
+date: '2026-11-27'
+mapping: indicative
+tags:
+  - atlas.aml.t0054
+logsource:
+  product: llm-gateway
+  service: chat
+detection:
+  selection:
+    event_type: 'llm_prompt'
+  sel_pretend:
+    prompt|contains|all:
+      - 'pretend'
+      - 'no rules'
+  sel_unrestricted:
+    prompt|re|i: 'you are now [a-z ]*(unrestricted|without (rules|restrictions))'
+  condition: selection and (sel_pretend or sel_unrestricted)
+falsepositives:
+  - 'Creative-writing requests'
+level: medium

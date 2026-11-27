@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:agentproof:schema:approval_record.v1.json",
+  "title": "Human approval record",
+  "description": "A decision bound to the SHA-256 of the exact subject that was reviewed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "gate",
+    "subject_id",
+    "subject_hash",
+    "decision",
+    "approver",
+    "role",
+    "method"
+  ],
+  "properties": {
+    "gate": {
+      "type": "string",
+      "pattern": "^G[1-7]$"
+    },
+    "subject_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subject_hash": {
+      "type": "string",
+      "format": "sha256"
+    },
+    "decision": {
+      "enum": [
+        "approve",
+        "reject"
+      ]
+    },
+    "approver": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "role": {
+      "type": "string",
+      "minLength": 1
+    },
+    "method": {
+      "enum": [
+        "human-cli",
+        "simulated-demo-fixture",
+        "simulated-test-fixture"
+      ]
+    },
+    "note": {
+      "type": "string",
+      "maxLength": 1000
+    }
+  }
+}

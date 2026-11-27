@@ -1,0 +1,15 @@
+title: Environment file read
+id: ap-005
+status: test
+description: Read of a .env file, which commonly holds credentials. Intentionally narrow.
+author: SigmaWriter
+tags:
+  - attack.t1552
+logsource:
+  product: fileshare
+detection:
+  selection:
+    event_type: file_read
+    path|endswith: .env
+  condition: selection
+level: medium

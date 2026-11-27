@@ -1,0 +1,23 @@
+title: Active network connections listed
+id: ap-lnx-005
+status: experimental
+description: 'netstat or ss listing listening/established sockets with process details. Mapping is indicative and has not been verified against an authoritative source.'
+author: SigmaWriter (agentproof)
+date: '2026-11-27'
+mapping: indicative
+tags:
+  - attack.discovery
+  - attack.t1049
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+      - '/netstat'
+      - '/ss'
+    CommandLine|re: '\s-[a-z]*p[a-z]*'
+  condition: selection
+falsepositives:
+  - 'Administrators diagnosing services'
+level: low

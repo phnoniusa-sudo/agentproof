@@ -1,0 +1,21 @@
+title: Setuid or setgid bit added
+id: ap-lnx-014
+status: experimental
+description: 'chmod adding setuid/setgid via symbolic or octal mode. Mapping is indicative and has not been verified against an authoritative source.'
+author: SigmaWriter (agentproof)
+date: '2026-11-27'
+mapping: indicative
+tags:
+  - attack.privilege-escalation
+  - attack.t1548.001
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith: '/chmod'
+    CommandLine|re: '\s([ug]\+s|[2467][0-7]{3})\s'
+  condition: selection
+falsepositives:
+  - 'Package post-install scripts'
+level: high

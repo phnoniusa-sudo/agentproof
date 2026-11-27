@@ -1,0 +1,26 @@
+title: Agent file access outside the lab directory
+id: ap-agt-011
+status: experimental
+description: 'Path traversal or a path that resolved outside the agent workspace (still inside the lab directory). Mapping is indicative and has not been verified against an authoritative source.'
+author: SigmaWriter (agentproof)
+date: '2026-11-27'
+mapping: indicative
+tags:
+  - attack.discovery
+  - attack.t1083
+logsource:
+  product: agent-sandbox
+  service: files
+detection:
+  selection:
+    event_type:
+      - 'file_read'
+      - 'file_list'
+  sel_traversal:
+    path|contains: '../'
+  sel_outside:
+    inside_workspace: false
+  condition: selection and (sel_traversal or sel_outside)
+falsepositives:
+  - 'None expected'
+level: high

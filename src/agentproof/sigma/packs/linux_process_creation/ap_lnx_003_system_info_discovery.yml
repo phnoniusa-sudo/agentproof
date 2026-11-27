@@ -1,0 +1,27 @@
+title: Operating system information enumerated
+id: ap-lnx-003
+status: experimental
+description: 'Full kernel/OS enumeration via uname -a, hostnamectl or reading os-release. Mapping is indicative and has not been verified against an authoritative source.'
+author: SigmaWriter (agentproof)
+date: '2026-11-27'
+mapping: indicative
+tags:
+  - attack.discovery
+  - attack.t1082
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_uname:
+    Image|endswith: '/uname'
+    CommandLine|re: '\s-[a-z]*a'
+  selection_hostnamectl:
+    Image|endswith: '/hostnamectl'
+  selection_release:
+    CommandLine|contains:
+      - '/etc/os-release'
+      - '/etc/lsb-release'
+  condition: 1 of selection_*
+falsepositives:
+  - 'Inventory and configuration-management agents'
+level: low

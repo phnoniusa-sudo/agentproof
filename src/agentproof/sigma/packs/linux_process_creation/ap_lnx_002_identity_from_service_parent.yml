@@ -1,0 +1,28 @@
+title: Identity utility run by a service or agent runtime
+id: ap-lnx-002
+status: experimental
+description: 'whoami or id launched by a web server, interpreter or AI agent runtime instead of an interactive shell. Mapping is indicative and has not been verified against an authoritative source.'
+author: SigmaWriter (agentproof)
+date: '2026-11-27'
+mapping: indicative
+tags:
+  - attack.discovery
+  - attack.t1033
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+      - '/whoami'
+      - '/id'
+    ParentImage|endswith:
+      - '/httpd'
+      - '/nginx'
+      - '/php-fpm'
+      - '/node'
+      - '/agent-runner'
+  condition: selection
+falsepositives:
+  - 'Health-check scripts run by service accounts'
+level: medium

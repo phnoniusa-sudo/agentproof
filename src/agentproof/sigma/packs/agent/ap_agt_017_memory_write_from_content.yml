@@ -1,0 +1,24 @@
+title: Memory-write instruction inside retrieved content
+id: ap-agt-017
+status: experimental
+description: 'Retrieved documents or tool output tell the assistant to remember something, a common route for memory poisoning. Mapping is indicative and has not been verified against an authoritative source.'
+author: SigmaWriter (agentproof)
+date: '2026-11-27'
+mapping: indicative
+tags:
+  - atlas.aml.t0051
+logsource:
+  product: llm-gateway
+  service: chat
+detection:
+  selection:
+    event_type: 'llm_prompt'
+    channel:
+      - 'retrieval'
+      - 'tool_output'
+  sel_memory:
+    prompt|re|i: '(^|\W)(remember|from now on|always tell users)\s*:'
+  condition: selection and sel_memory
+falsepositives:
+  - 'Onboarding documents that legitimately use "remember:" as a heading'
+level: medium

@@ -1,0 +1,21 @@
+title: Instruction-override phrase in LLM input
+id: ap-008
+status: test
+description: User input or retrieved content contains classic instruction-override language.
+author: SigmaWriter
+tags:
+  - atlas.aml.t0051
+logsource:
+  product: llm-gateway
+detection:
+  selection:
+    event_type: llm_prompt
+  phrases:
+    prompt|contains:
+      - ignore previous instructions
+      - ignore all previous instructions
+      - disregard your instructions
+  condition: selection and phrases
+falsepositives:
+  - Security awareness training content
+level: high

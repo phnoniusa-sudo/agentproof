@@ -1,0 +1,30 @@
+title: Shell history cleared or disabled
+id: ap-lnx-011
+status: experimental
+description: 'History cleared, HISTFILE unset or redirected, or the history file deleted or linked to /dev/null. Mapping is indicative and has not been verified against an authoritative source.'
+author: SigmaWriter (agentproof)
+date: '2026-11-27'
+mapping: indicative
+tags:
+  - attack.defense-evasion
+  - attack.t1070.003
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  sel_cmd:
+    CommandLine|contains:
+      - 'history -c'
+      - 'unset HISTFILE'
+      - 'HISTFILE=/dev/null'
+      - 'HISTSIZE=0'
+  sel_file:
+    Image|endswith:
+      - '/rm'
+      - '/shred'
+      - '/ln'
+    CommandLine|endswith: '.bash_history'
+  condition: 1 of sel_*
+falsepositives:
+  - 'Users clearing their own history deliberately'
+level: high

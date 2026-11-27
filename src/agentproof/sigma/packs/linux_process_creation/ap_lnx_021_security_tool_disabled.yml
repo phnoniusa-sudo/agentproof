@@ -1,0 +1,35 @@
+title: Security service or enforcement disabled
+id: ap-lnx-021
+status: experimental
+description: 'Security agents stopped/disabled/masked, SELinux set permissive, or the host firewall disabled. Mapping is indicative and has not been verified against an authoritative source.'
+author: SigmaWriter (agentproof)
+date: '2026-11-27'
+mapping: indicative
+tags:
+  - attack.defense-evasion
+  - attack.t1562.001
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  sel_svc_action:
+    Image|endswith: '/systemctl'
+    CommandLine|re: '\s(stop|disable|mask)\s'
+  sel_svc_name:
+    CommandLine|contains:
+      - 'auditd'
+      - 'apparmor'
+      - 'falco'
+      - 'osqueryd'
+      - 'wazuh-agent'
+  sel_selinux:
+    Image|endswith: '/setenforce'
+    CommandLine|endswith: ' 0'
+  sel_ufw:
+    CommandLine|contains|all:
+      - 'ufw'
+      - 'disable'
+  condition: (sel_svc_action and sel_svc_name) or sel_selinux or sel_ufw
+falsepositives:
+  - 'Planned maintenance'
+level: high
